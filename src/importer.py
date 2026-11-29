@@ -8,6 +8,11 @@ session = Session()
 df = pd.read_csv("data/sample_jobs.csv")
 
 for index, row in df.iterrows():
+    existing_job = session.query(Job).filter_by(source_url=row["source_url"]).first()
+
+    if existing_job:
+        continue
+
     new_job = Job(
         title=row["title"],
         company=row["company"],
