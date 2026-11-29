@@ -1,0 +1,4 @@
+﻿title,company,location,description,employment_type,source_url,publication_date
+Werkstudent Softwareentwicklung,Beispiel GmbH,Bremen,"Erfahrung mit Java, Spring Boot und SQL gewuenscht.",Werkstudent,http://example.com/1,2024-01-15
+Werkstudent Data Engineering,Testfirma AG,Bremen,"Kenntnisse in Python, pandas und PostgreSQL von Vorteil.",Werkstudent,http://example.com/2,2024-01-20
+Werkstudent IT Support,OHB SE,Bremen,"Grundkenntnisse in Git und Docker wuenschenswert.",Werkstudent,http://example.com/3,2024-02-01
