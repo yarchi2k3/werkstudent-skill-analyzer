@@ -30,6 +30,7 @@ job_list = []
 for job in jobs:
     job_skills = extract_skills(job.description)
     matched_skills = job_skills & user_skills
+    missing_skills = job_skills - user_skills
     if len(job_skills) > 0:
         match_percentage = len(matched_skills) / len(job_skills) * 100
     else:
@@ -40,7 +41,8 @@ for job in jobs:
         "location" : job.location,
         "skills" : job_skills,
         "matched_skills" : matched_skills,
-        "match_percentage" : match_percentage
+        "match_percentage" : match_percentage,
+        "missing_skills" : missing_skills
     })
 
 skill_counts = {}
