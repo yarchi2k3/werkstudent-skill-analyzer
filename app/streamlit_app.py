@@ -54,6 +54,19 @@ for job in job_list:
         else:
             skill_counts[skill] = 1
 
+missing_skills_counts = {}
+
+for job in job_list:
+    for skill in job["missing_skills"]:
+        if skill in missing_skills_counts:
+            missing_skills_counts[skill] += 1
+        else:
+            missing_skills_counts[skill] = 1
+
+if missing_skills_counts:
+    most_needed_skill = max(missing_skills_counts, key=missing_skills_counts.get)
+    st.write(f"Learning {most_needed_skill} would help the most")
+
 df = pd.DataFrame(job_list)
 skill_df = pd.DataFrame(list(skill_counts.items()), columns=["skill", "count"])
 
