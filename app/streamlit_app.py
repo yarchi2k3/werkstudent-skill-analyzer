@@ -9,6 +9,8 @@ from src.database import Job, engine
 from src.extraction import extract_skills
 from sqlalchemy.orm import sessionmaker
 
+st.set_page_config(layout="wide")
+
 Session = sessionmaker(bind=engine)
 session = Session()
 
