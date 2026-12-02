@@ -14,14 +14,33 @@ session = Session()
 
 jobs = session.query(Job).all()
 
+user_input = st.text_input("Enter your skills, separated by commas")
+
+user_input = user_input.split(",")
+user_skills = set()
+for skill in user_input:
+    skill = skill.strip()
+    skill = skill.lower()
+    if skill:
+        user_skills.add(skill)
+st.write(user_skills)
+
 job_list = []
 
 for job in jobs:
+    job_skills = extract_skills(job.description)
+    matched_skills = job_skills & user_skills
+    if len(job_skills) > 0:
+        match_percentage = len(matched_skills) / len(job_skills) * 100
+    else:
+        match_percentage = 0
     job_list.append({
         "title" : job.title,
         "company" : job.company,
         "location" : job.location,
-        "skills" : extract_skills(job.description)
+        "skills" : job_skills,
+        "matched_skills" : matched_skills,
+        "match_percentage" : match_percentage
     })
 
 skill_counts = {}
