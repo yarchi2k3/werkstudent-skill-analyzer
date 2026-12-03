@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 from src.database import Job, engine
 from src.extraction import extract_skills
+from src.matching import calculate_match
 from sqlalchemy.orm import sessionmaker
 
 st.set_page_config(layout="wide")
@@ -31,20 +32,15 @@ job_list = []
 
 for job in jobs:
     job_skills = extract_skills(job.description)
-    matched_skills = job_skills & user_skills
-    missing_skills = job_skills - user_skills
-    if len(job_skills) > 0:
-        match_percentage = len(matched_skills) / len(job_skills) * 100
-    else:
-        match_percentage = 0
+    match = calculate_match(job_skills, user_skills)
     job_list.append({
         "title" : job.title,
         "company" : job.company,
         "location" : job.location,
         "skills" : job_skills,
-        "matched_skills" : matched_skills,
-        "match_percentage" : match_percentage,
-        "missing_skills" : missing_skills
+        "matched_skills" : match["matched_skills"],
+        "missing_skills" : match["missing_skills"],
+        "match_percentage" : match["match_percentage"]
     })
 
 skill_counts = {}
